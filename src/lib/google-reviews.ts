@@ -1,7 +1,7 @@
 import "server-only";
 import { googleRating, reviews as savedReviews, type Review } from "@/lib/data";
 
-// Live Google rating and reviews via the Places API (New), refreshed daily.
+// Live Google rating and reviews via the Places API (New), refreshed every 6 hours.
 // GOOGLE_PLACE_ID is optional: without it the listing is found by its Google
 // business name. Without GOOGLE_PLACES_API_KEY, or if Google fails, the site
 // falls back to the reviews transcribed in data.ts.
@@ -28,7 +28,9 @@ type PlaceDetails = {
   reviews?: PlaceReview[];
 };
 
-const REFRESH_SECONDS = 60 * 60 * 24;
+// Every 6 hours: new reviews show up the same day while staying well inside
+// the Places API free usage (about 120–240 calls a month).
+const REFRESH_SECONDS = 60 * 60 * 6;
 // Mikko's listing name exactly as it appears on Google.
 const BUSINESS_NAME = "Mikko Lucernas - Pinoy Vegas Real Estate Agent";
 const FIELDS = ["displayName", "rating", "userRatingCount", "reviews"];
