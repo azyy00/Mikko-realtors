@@ -478,11 +478,13 @@ export const reviews: Review[] = [
   {
     name: "Dawn Aubrey Eclevia",
     role: "Home buyers",
+    photo: "/reviews/dawn-aubrey-eclevia.jpg",
     text: "Buying a home can be overwhelming, but my realtor made it such a positive experience. We had such a wonderful experience working with Mikko! He was always available whenever we had questions and made the whole process stress-free. He not only guided us through each step but also recommended reliable people along the way.",
   },
   {
     name: "Ven0ms",
     role: "Home buyers · Las Vegas",
+    photo: "/reviews/ven0ms.jpg",
     text: "Mikko made an excellent job in assisting my family in buying a Las Vegas house from day 1 to final walkthrough.",
   },
   {
@@ -500,6 +502,7 @@ export const reviews: Review[] = [
   {
     name: "Raffy Lumabas",
     role: "Home buyer",
+    photo: "/reviews/raffy-lumabas.jpg",
     text: "Working with Mikko was an absolute pleasure! He is very knowledgeable, patient, and always available to answer my questions throughout the home-buying process. I highly recommend Mikko to anyone looking to buy or sell a home!",
   },
   {
@@ -570,11 +573,13 @@ export const reviews: Review[] = [
   {
     name: "Mary Grace Arbis",
     role: "First-time buyers",
+    photo: "/reviews/mary-grace-arbis.jpg",
     text: "I have nothing but good reviews and would even give Mikko a rating of 10/10! As first-time home buyers, me and my husband were nervous and didn't know how to start our home buying process. Mikko has been a huge help.",
   },
   {
     name: "Aljon Inton",
     role: "First-time buyer · veteran",
+    photo: "/reviews/aljon-inton.jpg",
     text: "This realtor is an excellent choice, especially for first-time homebuyers, given his extensive knowledge, helpful nature, and dedication to finding the perfect home. Plus, he speaks Tagalog!",
   },
   {
