@@ -476,6 +476,39 @@ export const reviews: Review[] = [
     text: "Me and my girlfriend had the pleasure of working with Mikko Lucernas as our realtor, and I couldn't be more impressed with his professionalism, dedication, and exceptional service. Mikko went above and beyond to ensure that every aspect of our home buying experience was smooth and stress free.",
   },
   {
+    name: "Dawn Aubrey Eclevia",
+    role: "Home buyers",
+    text: "Buying a home can be overwhelming, but my realtor made it such a positive experience. We had such a wonderful experience working with Mikko! He was always available whenever we had questions and made the whole process stress-free. He not only guided us through each step but also recommended reliable people along the way.",
+  },
+  {
+    name: "Ven0ms",
+    role: "Home buyers · Las Vegas",
+    text: "Mikko made an excellent job in assisting my family in buying a Las Vegas house from day 1 to final walkthrough.",
+  },
+  {
+    name: "Zharry Abalos",
+    role: "Family relocated to Las Vegas",
+    avatarColor: "#ef6c00",
+    text: "My cousin recently had the pleasure of working with Mikko Lucernas to buy a house in Las Vegas, and the experience was outstanding from start to finish. Mikko's professionalism, expertise, and dedication were evident throughout the entire process.",
+  },
+  {
+    name: "Lexei Belden",
+    role: "First-time home buyers",
+    avatarColor: "#2e7d32",
+    text: "Mikko is a wonderful agent, very patient and kind. He took us step by step and followed up with us every day and night, answering all our questions. He was by our side throughout all of it. He made our first time buying a home experience very special.",
+  },
+  {
+    name: "Raffy Lumabas",
+    role: "Home buyer",
+    text: "Working with Mikko was an absolute pleasure! He is very knowledgeable, patient, and always available to answer my questions throughout the home-buying process. I highly recommend Mikko to anyone looking to buy or sell a home!",
+  },
+  {
+    name: "Dsyshery Manalang",
+    role: "Home buyer",
+    avatarColor: "#e64a19",
+    text: "Mikko Lucernas is a truly exceptional realtor who I would not hesitate to recommend to anyone looking to buy or sell a property. His dedication, expertise, and customer-centric approach make him a standout professional in the real estate industry.",
+  },
+  {
     name: "Lucy Oshea",
     role: "Home buyer",
     avatarColor: "#689f38",
