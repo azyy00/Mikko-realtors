@@ -414,8 +414,8 @@ export const recentlySold: SoldDeal[] = [
 
 // Mikko's real Google rating (google.com/maps profile).
 export const googleRating = {
-  score: "4.8",
-  count: 26,
+  score: "4.9",
+  count: 29,
   // Link to view all reviews
   url: "https://www.google.com/maps/place//@38.5150409,-94.7130341,5z/data=!3m1!4b1!4m3!3m2!1s0x80c8e9335973d72d:0x9f02bbc8efd45bc4!12e1",
   // Client's direct "leave a review" link
@@ -432,11 +432,31 @@ export type Review = {
   url?: string;
   /** Reviewer's Google profile photo, on live reviews. */
   photo?: string;
+  /** Google's letter-avatar color, for reviewers without a profile photo. */
+  avatarColor?: string;
 };
 
 // Real reviews pulled from Mikko's Google Business Profile (transcribed verbatim,
 // trimmed to complete sentences).
 export const reviews: Review[] = [
+  {
+    name: "Sulav Shah",
+    role: "Home buyers",
+    avatarColor: "#0288d1",
+    text: "Working with Mikko to buy our new home was an incredible experience from start to finish. From day one, he was exceptionally professional, communicative, and reliable. His attention to detail is commendable, he noticed things in properties that we completely overlooked and always made sure we had all the facts before making any decisions.",
+  },
+  {
+    name: "Mamta Basnet",
+    role: "First-time home buyers",
+    avatarColor: "#78909c",
+    text: "Thank you so much, Mikko, for being a part of this beautiful journey with us! You started as our realtor, but along the way, you became more like a friend and family. Your advice, patience, guidance, and professionalism throughout the whole process meant so much to us.",
+  },
+  {
+    name: "Lucy Oshea",
+    role: "Home buyer",
+    avatarColor: "#689f38",
+    text: "Mikko is an agent who values your business and an advocate to protect clients’ interests. He is transparent, displays patience and has good communication skills. Most importantly, he knows how to get client’s offer/counter offer accepted.",
+  },
   {
     name: "Hannie Joy Panes",
     role: "New-construction buyer",
@@ -445,6 +465,7 @@ export const reviews: Review[] = [
   {
     name: "M A",
     role: "Out-of-state, first-time buyer",
+    avatarColor: "#00897b",
     text: "We had an excellent experience working with Mikko. From start to finish, he is professional, knowledgeable, very responsive, and genuinely committed to helping us find the right home. He made the entire process smooth and stress-free.",
   },
   {

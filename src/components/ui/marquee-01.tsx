@@ -8,7 +8,7 @@ import type { Review } from "@/lib/data";
 
 // Google profile photo when the review came live from Google; initials otherwise
 // or if the photo fails to load.
-function Avatar({ name, photo }: { name: string; photo?: string }) {
+function Avatar({ name, photo, color }: { name: string; photo?: string; color?: string }) {
   const [failed, setFailed] = useState(false);
   if (photo && !failed) {
     return (
@@ -31,6 +31,18 @@ function Avatar({ name, photo }: { name: string; photo?: string }) {
     .slice(0, 2)
     .join("")
     .toUpperCase();
+  // Google's own letter avatar: one white letter on the color Google gave them.
+  if (color) {
+    return (
+      <span
+        aria-hidden="true"
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-medium text-white"
+        style={{ background: color }}
+      >
+        {initials[0]}
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden="true"
@@ -41,12 +53,12 @@ function Avatar({ name, photo }: { name: string; photo?: string }) {
   );
 }
 
-function ReviewCard({ name, role, text, rating = 5, url, photo }: Review) {
+function ReviewCard({ name, role, text, rating = 5, url, photo, avatarColor }: Review) {
   return (
     <Card role="listitem" className="w-64 shrink-0 p-4 shadow-none sm:w-80 sm:p-5">
       <CardContent className="flex h-full flex-col gap-3 p-0 sm:gap-4">
         <div className="flex items-center gap-3">
-          <Avatar name={name} photo={photo} />
+          <Avatar name={name} photo={photo} color={avatarColor} />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">
               {url ? (

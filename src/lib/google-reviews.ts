@@ -63,11 +63,15 @@ export async function getGoogleReviews(): Promise<GoogleReviews> {
         photo: r.authorAttribution?.photoUri,
       }))
       .filter((r) => r.name && r.text);
-    // A hand-saved photo fills in when Google returns the same reviewer without one.
-    const savedPhoto = new Map(savedReviews.filter((r) => r.photo).map((r) => [nameKey(r.name), r.photo]));
+    // A hand-saved photo or avatar color fills in when Google returns the same
+    // reviewer without a photo.
+    const saved = new Map(savedReviews.map((r) => [nameKey(r.name), r]));
     const seen = new Set(live.map((r) => nameKey(r.name)));
     const merged = [
-      ...live.map((r) => (r.photo ? r : { ...r, photo: savedPhoto.get(nameKey(r.name)) })),
+      ...live.map((r) => {
+        const match = saved.get(nameKey(r.name));
+        return { ...r, photo: r.photo ?? match?.photo, avatarColor: match?.avatarColor };
+      }),
       ...savedReviews.filter((r) => !seen.has(nameKey(r.name))),
     ];
 
