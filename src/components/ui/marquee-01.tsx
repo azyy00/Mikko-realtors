@@ -55,7 +55,7 @@ function Avatar({ name, photo, color }: { name: string; photo?: string; color?: 
 
 function ReviewCard({ name, role, text, rating = 5, url, photo, avatarColor }: Review) {
   return (
-    <Card role="listitem" className="review-card-legendary w-64 shrink-0 p-4 sm:w-80 sm:p-5">
+    <Card role="listitem" className="w-64 shrink-0 p-4 shadow-none sm:w-80 sm:p-5">
       <CardContent className="flex h-full flex-col gap-3 p-0 sm:gap-4">
         <div className="flex items-center gap-3">
           <Avatar name={name} photo={photo} color={avatarColor} />
@@ -101,7 +101,7 @@ export default function TestimonialMarquee({
     <div className="mt-6 sm:mt-8">
       <div
         id="review-marquee-rows"
-        className="review-marquee-rows relative flex w-full flex-col gap-0"
+        className="review-marquee-rows relative flex w-full flex-col gap-2"
       >
         {rows.map((row, index) => (
           <Marquee
