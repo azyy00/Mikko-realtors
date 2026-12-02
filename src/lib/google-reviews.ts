@@ -63,12 +63,22 @@ export async function getGoogleReviews(): Promise<GoogleReviews> {
         photo: r.authorAttribution?.photoUri,
       }))
       .filter((r) => r.name && r.text);
+    // A hand-saved photo fills in when Google returns the same reviewer without one.
+    const savedPhoto = new Map(savedReviews.filter((r) => r.photo).map((r) => [nameKey(r.name), r.photo]));
     const seen = new Set(live.map((r) => nameKey(r.name)));
-    const merged = [...live, ...savedReviews.filter((r) => !seen.has(nameKey(r.name)))];
+    const merged = [
+      ...live.map((r) => (r.photo ? r : { ...r, photo: savedPhoto.get(nameKey(r.name)) })),
+      ...savedReviews.filter((r) => !seen.has(nameKey(r.name))),
+    ];
+
+    // Google's count can lag a few days behind its own Maps listing, so a count
+    // updated by hand in data.ts wins until Google catches up.
+    const liveCount = typeof place.userRatingCount === "number" ? place.userRatingCount : 0;
+    const useLive = liveCount >= fallback.count && typeof place.rating === "number";
 
     return {
-      score: typeof place.rating === "number" ? place.rating.toFixed(1) : fallback.score,
-      count: typeof place.userRatingCount === "number" ? place.userRatingCount : fallback.count,
+      score: useLive ? place.rating!.toFixed(1) : fallback.score,
+      count: useLive ? liveCount : fallback.count,
       reviews: merged,
       live: true,
     };
