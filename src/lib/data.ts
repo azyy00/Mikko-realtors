@@ -452,6 +452,18 @@ export const reviews: Review[] = [
     text: "Thank you so much, Mikko, for being a part of this beautiful journey with us! You started as our realtor, but along the way, you became more like a friend and family. Your advice, patience, guidance, and professionalism throughout the whole process meant so much to us.",
   },
   {
+    name: "Katrina Andrea Eay",
+    role: "Home buyer",
+    photo: "/reviews/katrina-andrea-eay.jpg",
+    text: "Working with Mikko was a wonderful experience from start to finish. Sobrang knowledgeable, attentive, and always available to answer my questions and address any concerns. His guidance and dedication made the home-buying process much less overwhelming.",
+  },
+  {
+    name: "Lizbeth Herrera",
+    role: "Home buyer",
+    avatarColor: "#7b1fa2",
+    text: "Yes! That's my realtor Mikko! You are simply the best! From day one, you made the whole process smooth, stress-free, and even exciting. Super patient, knowledgeable, and always ready to help.",
+  },
+  {
     name: "Lucy Oshea",
     role: "Home buyer",
     avatarColor: "#689f38",
@@ -460,6 +472,7 @@ export const reviews: Review[] = [
   {
     name: "Hannie Joy Panes",
     role: "New-construction buyer",
+    avatarColor: "#7b1fa2",
     text: "Mikko is the best realtor in Vegas! He was incredibly easy to work with and made the entire buying process seamless. His excellent communication, honesty, integrity, and willingness to listen allowed us to purchase our brand-new property.",
   },
   {
@@ -469,8 +482,9 @@ export const reviews: Review[] = [
     text: "We had an excellent experience working with Mikko. From start to finish, he is professional, knowledgeable, very responsive, and genuinely committed to helping us find the right home. He made the entire process smooth and stress-free.",
   },
   {
-    name: "Reyes, E",
+    name: "E Reyes",
     role: "Army veteran · Las Vegas",
+    photo: "/reviews/e-reyes.jpg",
     text: "Mikko was great to work with. He was always responsive, knowledgeable, and easy to communicate with, even with my busy schedule. He helped me understand my options, stay within my budget, and find a home with great incentives.",
   },
   {
@@ -501,6 +515,7 @@ export const reviews: Review[] = [
   {
     name: "Chester Esteller",
     role: "Veteran buyer",
+    photo: "/reviews/chester-esteller.jpg",
     text: "Mikko Lucernas is an outstanding realtor! From start to finish, he was professional, responsive, and genuinely had our best interests at heart. He made the entire home buying process smooth and stress-free.",
   },
   {
