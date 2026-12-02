@@ -568,6 +568,7 @@ export const reviews: Review[] = [
   {
     name: "Aprile Zermeno",
     role: "Home seller",
+    photo: "/reviews/aprile-zermeno.jpg",
     text: "Mikko is an expert in his craft. He sold my house without hesitation and the process became stress-free for me.",
   },
   {
@@ -597,6 +598,7 @@ export const reviews: Review[] = [
   {
     name: "Drew Perez",
     role: "Relocation & retirement",
+    photo: "/reviews/drew-perez.jpg",
     text: "Thank you so much Mikko for your patience, guidance and for driving with us all over Las Vegas to find a perfect retirement place for my out-of-state friend. You're simply the best!",
   },
   {
