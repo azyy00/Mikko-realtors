@@ -464,6 +464,18 @@ export const reviews: Review[] = [
     text: "Yes! That's my realtor Mikko! You are simply the best! From day one, you made the whole process smooth, stress-free, and even exciting. Super patient, knowledgeable, and always ready to help.",
   },
   {
+    name: "Monching Sarabia",
+    role: "Relocated from Texas",
+    photo: "/reviews/monching-sarabia.jpg",
+    text: "Told Mikko I will be moving to LV back when I was still in TX. He took time in going from one builder to another and communicating only thru videocalls. We were able to find a house in a location that he highly recommend. Fast forward to 2026, we finally closed and my family couldn't be any happier.",
+  },
+  {
+    name: "Jun Rayos",
+    role: "First-time home buyers",
+    photo: "/reviews/jun-rayos.jpg",
+    text: "Me and my girlfriend had the pleasure of working with Mikko Lucernas as our realtor, and I couldn't be more impressed with his professionalism, dedication, and exceptional service. Mikko went above and beyond to ensure that every aspect of our home buying experience was smooth and stress free.",
+  },
+  {
     name: "Lucy Oshea",
     role: "Home buyer",
     avatarColor: "#689f38",
@@ -490,11 +502,13 @@ export const reviews: Review[] = [
   {
     name: "Mark Lucernas",
     role: "Relocated from Seattle",
+    photo: "/reviews/mark-lucernas.jpg",
     text: "Highly recommend Mikko if you're buying from out of state! I was coming from Seattle with no connections in Vegas and he made the whole thing so easy. He did video walkthroughs and was always reachable.",
   },
   {
     name: "Irrah Pedernal",
     role: "Under contract in days",
+    photo: "/reviews/irrah-pedernal.jpg",
     text: "Mikko went above and beyond his duties to find us our perfect home. We only spent about 2-3 days before going under contract. He was there every step of the way. He's very friendly and accommodating.",
   },
   {
@@ -521,6 +535,7 @@ export const reviews: Review[] = [
   {
     name: "Zhairralyn Manansala",
     role: "Home buyer · Las Vegas",
+    avatarColor: "#5c6bc0",
     text: "Mikko is a reliable realtor. From the beginning to end, he was there. When we have questions, he never hesitate to answer right away. Very supportive all throughout our home buying process. Mikko is one of the best!",
   },
   {
