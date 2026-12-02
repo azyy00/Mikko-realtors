@@ -21,9 +21,10 @@ function configuration() {
   return { pageId, token, secret, version };
 }
 
-async function graphRead(path: string, config: NonNullable<ReturnType<typeof configuration>>) {
+async function graphRead(path: string, config: NonNullable<ReturnType<typeof configuration>>, after?: string) {
   const url = new URL("https://graph.facebook.com/" + config.version + "/" + path);
   url.searchParams.set("fields", FIELDS);
+  if (after) url.searchParams.set("after", after);
   // Keep attachment-heavy feed reads within the request timeout. Larger batches
   // fail for this Page; older article URLs still fetch their individual post.
   if (path.endsWith("/feed")) url.searchParams.set("limit", "5");
@@ -44,23 +45,44 @@ async function graphRead(path: string, config: NonNullable<ReturnType<typeof con
   return payload as unknown;
 }
 
+// The feed is read 5 posts at a time, so page back through older posts until
+// the blog has enough of them; otherwise each new post pushed the oldest out.
+const MAX_FEED_PAGES = 12;
+const ENOUGH_POSTS = 36;
+
 export const getFacebookPosts = cache(async (): Promise<BlogPost[]> => {
   const config = configuration();
   if (!config) return [];
+  const posts = new Map<string, BlogPost>();
+  let after: string | undefined;
   try {
-    const payload = await graphRead(config.pageId + "/feed", config);
-    if (!payload || typeof payload !== "object" || !("data" in payload) || !Array.isArray(payload.data))
-      throw new Error("Invalid Facebook response");
-    const posts = new Map<string, BlogPost>();
-    for (const item of payload.data) {
-      const post = toFacebookBlogPost(item, config.pageId);
-      if (post && isEducationalPost(post)) posts.set(post.slug, post);
+    for (let page = 0; page < MAX_FEED_PAGES && posts.size < ENOUGH_POSTS; page++) {
+      let payload: unknown;
+      try {
+        payload = await graphRead(config.pageId + "/feed", config, after);
+      } catch (error) {
+        // An older page failing should not hide the posts already read.
+        if (page === 0) throw error;
+        break;
+      }
+      if (!payload || typeof payload !== "object" || !("data" in payload) || !Array.isArray(payload.data))
+        throw new Error("Invalid Facebook response");
+      for (const item of payload.data) {
+        const post = toFacebookBlogPost(item, config.pageId);
+        if (post && isEducationalPost(post)) posts.set(post.slug, post);
+      }
+      const paging = (payload as { paging?: { next?: string; cursors?: { after?: unknown } } }).paging;
+      const next = paging?.cursors?.after;
+      if (!paging?.next || typeof next !== "string" || !next || next === after) break;
+      after = next;
     }
-    return [...posts.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   } catch {
-    console.warn("Facebook blog refresh unavailable. Check Page credentials and Meta permissions.");
-    return [];
+    if (posts.size === 0) {
+      console.warn("Facebook blog refresh unavailable. Check Page credentials and Meta permissions.");
+      return [];
+    }
   }
+  return [...posts.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 });
 
 export const getFacebookPost = cache(async (slug: string): Promise<BlogPost | null> => {

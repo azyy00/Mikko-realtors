@@ -233,6 +233,22 @@ test("feed fetch keeps credentials on the server, deduplicates, and uses bounded
   assert.equal(JSON.stringify(result).includes("test-page-token"), false);
 });
 
+test("feed pages back through older posts so new posts never push old ones off the blog", async () => {
+  const pageOf = n => Array.from({ length: 5 }, (_, i) => ({ ...published, id: "12345_" + (n * 5 + i + 1) }));
+  const cursors = [];
+  const client = graph(async url => {
+    const after = url.searchParams.get("after");
+    cursors.push(after);
+    const n = after ? Number(after.slice(1)) : 0;
+    if (n === 2) return Response.json({ error: { code: 1 } }, { status: 500 });
+    return Response.json({ data: pageOf(n), paging: { cursors: { after: "c" + (n + 1) }, next: "https://graph.facebook.com/next" } });
+  });
+  const result = await client.getFacebookPosts();
+  // Pages 0 and 1 are kept even though page 2 failed.
+  assert.deepEqual(cursors, [null, "c1", "c2"]);
+  assert.equal(result.length, 10);
+});
+
 test("an unconfigured site makes no Graph requests and an outage returns an empty feed", async () => {
   let called = false;
   const disabled = graph(async () => { called = true; throw new Error("unexpected"); }, {});
