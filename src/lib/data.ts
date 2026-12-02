@@ -509,6 +509,24 @@ export const reviews: Review[] = [
     text: "Mikko Lucernas is a truly exceptional realtor who I would not hesitate to recommend to anyone looking to buy or sell a property. His dedication, expertise, and customer-centric approach make him a standout professional in the real estate industry.",
   },
   {
+    name: "Klyn Fetalvero",
+    role: "Las Vegas client",
+    photo: "/reviews/klyn-fetalvero.jpg",
+    text: "Highly recommended Mikko Lucernas! Super approachable, professional, and very knowledgeable when it comes to real estate here in Las Vegas. Very smooth to talk to and will really help you every step of the way.",
+  },
+  {
+    name: "Joey Sagad",
+    role: "Home buyer",
+    avatarColor: "#7b1fa2",
+    text: "VERY HONEST REALTOR. Gave me a lot of options.",
+  },
+  {
+    name: "Carlos Dumali",
+    role: "Las Vegas client",
+    photo: "/reviews/carlos-dumali.jpg",
+    text: "A very professional person. Easy to talk with. A very accommodating person. Always there to help.",
+  },
+  {
     name: "Lucy Oshea",
     role: "Home buyer",
     avatarColor: "#689f38",
@@ -579,6 +597,7 @@ export const reviews: Review[] = [
   {
     name: "Chris Finster",
     role: "Relocated to Las Vegas",
+    avatarColor: "#ab47bc",
     text: "Best in Vegas! Super helpful and always available to answer our questions. Made everything easy. Highly recommend!",
   },
 ];
