@@ -45,7 +45,7 @@ export function Marquee({
       data-pause-on-hover={pauseOnHover}
       data-paused={paused || !active}
       className={cn(
-        "review-marquee flex w-full gap-4 overflow-hidden py-2 [--duration:40s] [--gap:1rem]",
+        "review-marquee flex w-full gap-4 overflow-hidden py-2 [--duration:75s] [--gap:1rem]",
         className,
       )}
       {...props}
